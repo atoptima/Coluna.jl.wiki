@@ -1,0 +1,19 @@
+We will consider 3 possible modeling for some cutting stock variants with multiple subproblems. None of these is implemented, but are presented only for the sake of discussion #.
+
+The considering modeling alternatives are:
+
+- Modeling1 : No indices for separating multiple subproblems
+- Modeling2 : Special indices for separating multiple subproblems
+- Modeling3 : ???
+
+The considered variants are:
+
+- Standard 1D Cutting Stock
+  - [modeling1]()
+  - [modeling2](Standard_CS_Modeling2)
+- 1D Cutting Stock with different sheet sizes
+  - [modeling1]()
+  - [modeling2]()
+- 1D Cutting Stock with penalties for items not covered
+  - [modeling1]()
+  - [modeling2]()
