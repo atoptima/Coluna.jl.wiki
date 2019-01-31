@@ -5,16 +5,16 @@ K = symetry_indices(model, max = max_nb_patterns)
 # K is the implicit description of 1:max_nb_patterns
 # value(K) is the explicit describtion of 1:nb_patterns after the model is solved
     
-@variable(model, 0 <= x[k in K, o in 1:d.nborders] <= d.orders[o].demand, Int)
+@variable(model, 0 <= x[k in K, o in 1:nborders] <= orders[o].demand, Int)
     
 @variable(model, 0 <= y[k in K] <= 1, Bin)
     
-@constraint(model, cov[o in 1:d.nborders],
-        sum(x[k, o] for k in K) >= d.orders[o].demand)
+@constraint(model, cov[o in 1:nborders],
+        sum(x[k, o] for k in K) >= orders[o].demand)
      
 @constraint(model, knp[k in K],
-        sum(x[k, o] * d.orders[o].width for o in 1:d.nborders)
-        <= y[k] * d.stocksheetswidth )
+        sum(x[k, o] * orders[o].width for o in 1:nborders)
+        <= y[k] * stocksheetswidth )
  
 @objective(model, Min, sum(y[k] for k in K))
      
@@ -39,7 +39,7 @@ Coluna.set_dantzig_wolfe_decompostion(model, model_decomp_func)
 
 ```julia
 for k in K
-    for o in 1:d.nborders
+    for o in 1:nborders
         @show value(x[o, k])
     end
 end
@@ -49,7 +49,7 @@ end
 ```julia
 for k in compact_value(K) # to access only the k's defining unique knapsack solutions.
     @show multiplicity(k)
-    for o in 1:d.nborders
+    for o in 1:nborders
         @show value(x[o, k])
     end
 end
