@@ -13,7 +13,7 @@ The considered variants are:
   - [modeling2](Standard_CS_Modeling2)
 - 1D Cutting Stock with different sheet sizes
   - [modeling1]()
-  - [modeling2]()
+  - [modeling2](CS_1D_Different_Sizes_Modeling2)
 - 1D Cutting Stock with penalties for items not covered
   - [modeling1]()
   - [modeling2]()
