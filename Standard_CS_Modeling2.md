@@ -1,6 +1,7 @@
-```julia
-    
-K = identical_block_indices(model, max = max_nb_patterns)
+### Model writing
+
+```julia    
+K = symetry_indices(model, max = max_nb_patterns)
 # K is the implicit description of 1:max_nb_patterns
 # value(K) is the explicit describtion of 1:nb_patterns after the model is solved
     
@@ -8,16 +9,14 @@ K = identical_block_indices(model, max = max_nb_patterns)
     
 @variable(model, 0 <= y[k in K] <= 1, Bin)
     
-@variable(model, 0 <= z[k in K] <= max_nb_patterns, Int)
-    
 @constraint(model, cov[o in 1:d.nborders],
-        sum(x[k, o] * z[k] for k in K) >= d.orders[o].demand)
+        sum(x[k, o] for k in K) >= d.orders[o].demand)
      
 @constraint(model, knp[k in K],
         sum(x[k, o] * d.orders[o].width for o in 1:d.nborders)
         <= y[k] * d.stocksheetswidth )
  
-@objective(model, Min, sum(z[k] for k in K))
+@objective(model, Min, sum(y[k] for k in K))
      
 # setting Dantzig Wolfe composition: one subproblem per machine
 function model_decomp_func(name, key)
@@ -33,3 +32,18 @@ Coluna.set_dantzig_wolfe_decompostion(model, model_decomp_func)
 # card_bounds_dict = Dict(1 => (0, max_nb_patterns))
 # Coluna.set_dantzig_wolfe_cardinality_bounds(model, card_bounds_dict)
 ````
+
+### Accessing solution 
+
+```julia
+for k in unique_solution_indices(K)
+    @show multiplicity(k)
+    for o in 1:d.nborders
+        @show value(x[o, k])
+    end
+end
+```
+
+
+
+
