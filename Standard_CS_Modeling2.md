@@ -1,4 +1,4 @@
-### Model writing
+## Model writing
 
 ```julia    
 K = symetry_indices(model, max = max_nb_patterns)
@@ -33,10 +33,21 @@ Coluna.set_dantzig_wolfe_decompostion(model, model_decomp_func)
 # Coluna.set_dantzig_wolfe_cardinality_bounds(model, card_bounds_dict)
 ````
 
-### Accessing solution 
+## Accessing solution 
+
+### Non compact way
 
 ```julia
-for k in unique_solution_indices(K)
+for k in K
+    for o in 1:d.nborders
+        @show value(x[o, k])
+    end
+end
+```
+### Compact way
+
+```julia
+for k in compact_value(K) # to access only the k's defining unique knapsack solutions.
     @show multiplicity(k)
     for o in 1:d.nborders
         @show value(x[o, k])
