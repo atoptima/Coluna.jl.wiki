@@ -52,7 +52,7 @@ end
 
 ```julia
 for s in S
-    for k in unique_active_indices(K[s])
+    for k in unique_active_indices(K[s]) # "unique" with respect to the solution
         @show multiplicity(k)
         for o in 1:nborders
             @show value(x[s, k, o])
