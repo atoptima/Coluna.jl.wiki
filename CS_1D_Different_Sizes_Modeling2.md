@@ -23,7 +23,7 @@
 
 ## Accessing solution 
 
-### Non compact way
+### Basic way
 
 ```julia
 for s in S
@@ -34,12 +34,12 @@ for s in S
     end
 end
 ```
-### Compact way
+
+### Intermediate way
 
 ```julia
 for s in S
-    for k in compact_value(K[s])
-        @show multiplicity(k)
+    for k in active_indices(K[s])        
         for o in 1:nborders
             @show value(x[s, k, o])
         end
@@ -47,6 +47,19 @@ for s in S
 end
 ```
 
+
+### Advanced way
+
+```julia
+for s in S
+    for k in unique_active_indices(K[s])
+        @show multiplicity(k)
+        for o in 1:nborders
+            @show value(x[s, k, o])
+        end
+    end
+end
+```
 
 
 
