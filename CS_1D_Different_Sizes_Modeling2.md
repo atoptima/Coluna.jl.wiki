@@ -18,7 +18,7 @@
  
 @objective(model, Min, sum(y[s, k] for s in S, k in K[s]))
      
-@dantzig_wolfe_decomposition(model, S, K)
+@dantzig_wolfe_decomposition(model, s in S, k in K[s])
 ````
 
 ## Accessing solution 
