@@ -2,9 +2,9 @@
 
 ```julia    
 @index_set(model, K, 1:max_nb_patterns, symmetry = true)
-# K only an implicit description of 1:max_nb_patterns since symmetry is true
-# compact_value(K) is the explicit describtion of 1:nb_patterns after the model is solved
-# iterating on compact value(K) will only yield the subset of K used in the solution
+# K only an implicit description of 1:max_nb_patterns since symmetry is true.
+# iterating through K is exactly the same as iterating on 1:max_nb_patterns.
+# iterating on compact_value(K) will only yield the subset of K used in the solution.
     
 @variable(model, 0 <= x[k in K, o in 1:nborders] <= orders[o].demand, Int)
     
