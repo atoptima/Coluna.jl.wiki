@@ -5,19 +5,19 @@
     
 @variable(model, 0 <= x[k in K, o in 1:nborders] <= orders[o].demand, Int)
     
-@variable(model, 0 <= p[k in K, o in 1:nborders] <= orders[o].demand, Int)
+@variable(model, 0 <= p[o in 1:nborders] <= orders[o].demand, Int)
 
 @variable(model, 0 <= y[k in K] <= 1, Bin)
     
 @constraint(model, cov[o in 1:nborders],
-        sum(x[k, o] + p[k, o] for k in K) >= orders[o].demand)
+        sum(x[k, o] for k in K) + p[o] >= orders[o].demand)
      
 @constraint(model, knp[k in K],
         sum(x[k, o] * orders[o].width for o in 1:nborders)
         <= y[k] * stocksheetswidth)
  
 @objective(model, Min, sum(y[k] for k in K) + 
-                       sum(p[k,o] * penalties[o] for k in K, o in 1:nborders))
+                       sum(p[o] * penalties[o] for o in 1:nborders))
      
 # setting Dantzig Wolfe composition (uses only axes defined with @axis)
 @dantzig_wolfe_decompostion(model, K)    
