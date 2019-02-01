@@ -1,7 +1,7 @@
 ## Model writing
 
 ```julia    
-@index_set(model, K, 1:max_nb_patterns, symmetric = true)
+@index_set(model, K, 1:max_nb_patterns, model_symmetry = true)
 # K only an implicit description of 1:max_nb_patterns since symmetric is true
 # compact_value(K) is the explicit describtion of 1:nb_patterns after the model is solved
 # iterating on compact value(K) will only yield the subset of K used in the solution
