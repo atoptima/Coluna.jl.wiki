@@ -1,7 +1,7 @@
 ## Model writing
 
 ```julia    
-@index_set(model, K, 1:max_nb_patterns, symmetry = true)
+@axis(model, K, 1:max_nb_patterns, symmetry = true)
 # K only an implicit description of 1:max_nb_patterns since symmetry is true.
 # iterating through K is exactly the same as iterating on 1:max_nb_patterns.
 # iterating on compact_value(K) will only yield the subset of K used in the solution.
@@ -20,7 +20,7 @@
  
 @objective(model, Min, sum(y[k] for k in K))
      
-# setting Dantzig Wolfe composition
+# setting Dantzig Wolfe composition (uses only axes defined with @axis)
 @dantzig_wolfe_decompostion(model, K)    
 ````
 
