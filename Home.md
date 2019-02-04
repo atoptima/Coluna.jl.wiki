@@ -19,7 +19,7 @@ The considered variants are:
   - [modeling2](CS_1D_Penalties_Modeling2)
 - 2D Bin packing
   - [modeling1]()
-  - [modeling2](CS_2D_Modeling2)
+  - [modeling2](BinPacking_2D_Modeling2)
 - Production Planning with uncertainties
   - [modeling1]()
   - [modeling2](Prod_Plan_Uncertain)
