@@ -26,25 +26,36 @@
 
 ## Accessing solution 
 
-### Non compact way
+### Basic way 
 
 ```julia
 for k in K
     for o in 1:nborders
-        @show value(x[o, k])
+        @show value(x[k, o])
     end
 end
 ```
-### Compact way
+### Intermediate way
 
 ```julia
-for k in compact_value(K) # to access only the k's defining unique knapsack solutions.
-    @show multiplicity(k)
+for k in active_indices(K)
     for o in 1:nborders
-        @show value(x[o, k])
+        @show value(x[k, o])
     end
 end
 ```
+
+### Advanced way
+
+```julia
+for k in unique_active_indices(K)
+    @show multiplicity(k)
+    for o in 1:nborders
+        @show value(x[k, o])
+    end
+end
+```
+
 
 
 
