@@ -2,10 +2,10 @@ We will consider 3 possible modeling for some cutting stock variants with multip
 
 The considered modeling alternatives are:
 
-- Modeling N : No indices for separating multiple subproblems (the old way)
-- Modeling A : Special indices for separating multiple subproblems
+- Modeling N  : No indices for separating multiple subproblems (the old way)
+- Modeling A  : Special indices for separating multiple subproblems
 - Modeling AM : Modeling 2 + the mapping suggested by Eduardo (as expressions http://www.juliaopt.org/JuMP.jl/dev/expressions/)
-- Modeling : ???
+- Modeling ?? : ???
 
 The considered variants are:
 
@@ -20,5 +20,5 @@ The considered variants are:
 - 2D Bin packing
   - [modeling A](BinPacking_2D_ModelingA)
 - Production Planning with uncertainties
-  - [modeling2](Prod_Plan_Uncertain_ModelingA)
+  - [modeling A](Prod_Plan_Uncertain_ModelingA)
 
