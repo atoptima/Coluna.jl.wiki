@@ -9,7 +9,7 @@ The considered modeling alternatives are:
 The considered variants are:
 
 - Standard 1D Cutting Stock
-  - [modeling1]()
+  - [modeling1](Standard_CS_Modeling1)
   - [modeling2](Standard_CS_Modeling2)
 - 1D Cutting Stock with different sheet sizes
   - [modeling2](CS_1D_Different_Sizes_Modeling2)
