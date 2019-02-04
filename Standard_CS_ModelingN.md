@@ -24,7 +24,7 @@
   Coluna.set_dantzig_wolfe_decompostion(model, csp_decomp_func)
 
   # setting pricing cardinality bounds
-  card_bounds_dict = Dict(1 => (0,10))
+  card_bounds_dict = Dict(1 => (0,max_nb_patterns))
   Coluna.set_dantzig_wolfe_cardinality_bounds(model, card_bounds_dict)
 `````
 
