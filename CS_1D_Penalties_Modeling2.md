@@ -30,7 +30,7 @@
 ```julia
 for k in K
     for o in 1:nborders
-        @show value(x[o, k])
+        @show value(x[k, o])
     end
 end
 ```
@@ -40,7 +40,7 @@ end
 ```julia
 for k in active_indices(K)
     for o in 1:nborders
-        @show value(x[o, k])
+        @show value(x[k, o])
     end
 end
 ```
@@ -51,7 +51,7 @@ end
 for k in unique_active_indices(K)
     @show multiplicity(k)
     for o in 1:nborders
-        @show value(x[o, k])
+        @show value(x[k, o])
     end
 end
 ```
