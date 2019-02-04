@@ -29,7 +29,7 @@
      
 # setting Dantzig Wolfe composition (uses only axes defined with @axis)
 @dantzig_wolfe_decompostion(model, K, master = ()) # master is set to default value (optional)
-@dantzig_wolfe_decompostion(model, K, P, master = (k,)) # nested decomposition
+@dantzig_wolfe_decompostion(model, k in K, p in P[k], master = (k,)) # nested decomposition
 ````
 
 ## Accessing solution 
