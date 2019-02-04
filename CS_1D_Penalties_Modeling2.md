@@ -34,6 +34,7 @@ for k in K
     end
 end
 ```
+
 ### Intermediate way
 
 ```julia
