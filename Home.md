@@ -20,3 +20,7 @@ The considered variants are:
 - 2D Cutting Stock
   - [modeling1]()
   - [modeling2](CS_2D_Modeling2)
+- Production Planning with uncertainties
+  - [modeling1]()
+  - [modeling2](Prod_Plan_Uncertain)
+
