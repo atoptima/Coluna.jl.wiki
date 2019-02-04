@@ -1,3 +1,7 @@
+## Problem
+
+Production setup decision `x[k]` for each production facility `k in K` deternines the feasible production `y[k, o, t]` of facily `k in K` under probabilistic scenario `o in Omega` and period `t in T`. The latter has to cover stochastic demand `d[o, t]` for each period `t in T` and under each scenario `o in Omega`. So `x` are first stage decisions, while `y` are second stage decisions. The constraint set can be decomposed per production facility `k in K`, except for some  linking constraints on set variables to restrict the number of facilites that cannot be off at the same time; while the demand covering constraint link second stage variables of different facilities.
+
 ## Model
 
 ```julia
