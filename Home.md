@@ -20,5 +20,5 @@ The considered variants are:
 - 2D Bin packing
   - [modeling A](BinPacking_2D_ModelingA)
 - Production Planning with uncertainties
-  - [modeling2](Prod_Plan_Uncertain)
+  - [modeling2](Prod_Plan_Uncertain_ModelingA)
 
