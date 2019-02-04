@@ -4,7 +4,7 @@ The considered modeling alternatives are:
 
 - Modeling1 : No indices for separating multiple subproblems (the old way)
 - Modeling2 : Special indices for separating multiple subproblems
-- Modeling3 : Modeling 2 + the mapping suggested by Eduardo
+- Modeling3 : Modeling 2 + the mapping suggested by Eduardo (as expressions http://www.juliaopt.org/JuMP.jl/dev/expressions/)
 - Modeling4 : ???
 
 The considered variants are:
