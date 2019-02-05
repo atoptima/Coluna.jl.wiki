@@ -3,7 +3,7 @@
 ```julia 
 @axis(model, K, 1:max_nb_patterns, symmetry = true)
     
-M(x,o) = sum(x[k,o] for in K)
+M(x,o) = sum(x[k,o] for k in K)
 
 @variable(model, 0 <= x[k in K, o in 1:nborders] <= orders[o].demand, Int)
     
