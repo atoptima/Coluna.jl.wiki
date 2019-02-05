@@ -1,8 +1,5 @@
 ```julia
 @axis(model, I, 1:nb_products) 
-# lower_bound indicates the minimum number of solutions that must 
-# be return for each index of the axis; for suymmetry indices, 
-# the lower boud is defined for over the sum of the symmetric indices
 
 @variable(model, x[i in I, t in 1:nb_periods] >= 0)
 
@@ -22,4 +19,5 @@
 
 # setting decomposition (uses only axes defined with @axis)
 @dantzig_wolfe_decomposition(model, I)
+# convexity constraints uses lower bound = upper bound = 1 (or K for multiple symmetric subproblems)
 ````
