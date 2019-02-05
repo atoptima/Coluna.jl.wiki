@@ -13,6 +13,8 @@ M(x,o) = sum(x[k,o] for in K)
 
 @expression(model, z[o in 1:nborders], M(x, o))
 
+@constraint(model, integer_z[o in 1:nborders], z[o] in Integer())
+
 @constraint(model, cov[o in 1:nborders], z[o] >= orders[o].demand)
  
 @objective(model, Min, sum(y[k] for k in K))
