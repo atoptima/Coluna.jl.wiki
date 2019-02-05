@@ -4,8 +4,8 @@ The considered modeling alternatives are:
 
 - Modeling N  : No indices for separating multiple subproblems (the old way)
 - Modeling A  : Special indices for separating multiple subproblems
-- Modeling AM : Modeling A + the mapping suggested by Eduardo (as expressions http://www.juliaopt.org/JuMP.jl/dev/expressions/)
-- Other Modeling ?
+- Modeling AM : Modeling A + a algebric mapping (as expressions http://www.juliaopt.org/JuMP.jl/dev/expressions/)
+- Modeling AF : Modeling A + a fictional mapping suggested by Eduardo
 
 The considered variants are:
 
