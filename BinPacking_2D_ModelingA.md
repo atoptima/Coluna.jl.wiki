@@ -15,14 +15,14 @@
 @constraint(model, cov[o in 1:nbitems],
         sum(x[k, p, o] for k in K, p in P[k]) >= 1)
 
-@constraint(model, item_knp[k in K, p in P[k]],
+@constraint(model, strip_cap[k in K, p in P[k]],
         sum(x[k, p, o] * items[o].height for o in 1:nbitems) 
         <= y[k, p] * bin_height)
 
 @constraint(model, strip_width[k in K, p in P[k], o in 1:nbitems],
         w[k, p] >= x[k, p, o] * items[o].width)
      
-@constraint(model, strip_knp[k in K],
+@constraint(model, bin_cap[k in K],
         sum(w[k, p] for p in P[k]) <= z[k] * bin_width)
  
 @objective(model, Min, sum(z[k] for k in K))
