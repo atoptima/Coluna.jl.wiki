@@ -2,7 +2,7 @@
 
 ```julia    
 @axis(model, K, 1:max_nb_binds, symmetry = true)
-@axis(model, P[k in K], 1:max_nb_strip_per_bin, symmetry = true)    
+@axis(model, P[k in K], 1:max_nb_strip_per_bin[k], symmetry = true)    
     
 @variable(model, 0 <= z[k in K] <= 1, Bin) # bin k is used
 
