@@ -13,4 +13,7 @@ tsp = Model(solver = CbcSolver())
                                  -sum(y[j,k] for k in 1:n; k≠i) == 1)
  
 @objective(tsp, Min, sum(c[i,j]*x[i,j] for i in 1:n, j in 1:n))     
+
+status = solve(tsp)
+println("Objective value: ", getobjectivevalue(tsp))
 ````
