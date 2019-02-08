@@ -11,5 +11,5 @@ tsp = Model(solver = CbcSolver())
 @constraint(tsp, flow[j in 2:n], sum(y[i,j] for i in 1:n; i≠j) 
                                  -sum(y[j,k] for k in 1:n; k≠i) == 1)
  
-@objective(model, Min, sum(c[i,j]*x[i,j] for i in 1:n, j in 1:n))     
+@objective(tsp, Min, sum(c[i,j]*x[i,j] for i in 1:n, j in 1:n))     
 ````
