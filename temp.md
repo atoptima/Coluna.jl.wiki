@@ -1,4 +1,5 @@
 ```julia      
+using JuMP
 tsp = Model(solver = CbcSolver())
 
 @variable(tsp, 0 <= x[i in 1:n, j in 1:n] <= 1, Bin)    
