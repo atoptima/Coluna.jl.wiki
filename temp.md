@@ -1,4 +1,6 @@
 ```julia      
+tsp = Model(solver = CbcSolver())
+
 @variable(tsp, 0 <= x[i in 1:n, j in 1:n] <= 1, Bin)    
 @variable(tsp, 0 <= y[i in 1:n, j in 1:n] <= n-1, Int)
     
