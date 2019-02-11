@@ -1,4 +1,4 @@
-We will consider 3 possible modeling for some cutting stock variants with multiple subproblems. None of these is implemented, but are presented only for the sake of discussion #.
+We will consider several possible modelings for some applications. None of these is implemented, but are presented only for the sake of discussion #.
 
 The considered modeling alternatives are:
 
