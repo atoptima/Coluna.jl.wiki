@@ -9,6 +9,17 @@ The considered modeling alternatives are:
 - Modeling AF : Modeling A + a functional mapping suggested by Eduardo
 - Modeling B  : Using Bilinear expression in master constraints to model the multiplicity by a specific user variable
 
+A proposal is to develop a syntax that allows Modeling A and B but does not offer Modeling N and S. The motivations for this proposal are:
+
+1) To allow the user to generate a direct MIP formulation for his application to check that his model is correct (this can be done even if the user has described his subproblem as an extended path flow problem, as RCSP can automatically generate the equivalent MIP)
+
+2) To allow the user to test different decompositions of his model without having to modify the code defining the model: the decomposition strategy must be defined independently of the variable and constraint definitions.
+
+3) To allow for a given variable (resp. constraint) to take part in different subproblem without the need of cloning it and introducing constraint to enforce equality between the clone copies. For instance a given variable can be part of both an Dantzig Subproblem and a Benders Subproblem.
+
+4) To prepare the modelling language to handle nested decomposition approaches
+
+
 
 The considered variants are:
 
