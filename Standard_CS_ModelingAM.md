@@ -16,7 +16,7 @@
 
 @constraint(model, cov[o in 1:nborders], z[o] >= orders[o].demand)
  
-@objective(model, Min, sum(y[k] for k in K))
+@objective(model, Min, w)
      
 # setting Dantzig Wolfe composition (uses only axes defined with @axis)
 @dantzig_wolfe_decompostion(model, K)    
