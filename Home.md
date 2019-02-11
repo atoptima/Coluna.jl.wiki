@@ -12,6 +12,9 @@ The considered modeling alternatives are:
 
 The considered variants are:
 
+- CVRP
+  - [modeling N](CVRP_ModelingN)
+  - [modeling A](CVRP_ModelingA)
 - Standard 1D Cutting Stock
   - [modeling N](Standard_CS_ModelingN)
   - [modeling S](Standard_CS_ModelingS)
