@@ -2,13 +2,7 @@
 
 ## Model
 
-````julia
-function max_routes()
-  if app[:exact_num_vehicle]
-    return (nb_vehicles(d), nb_vehicles(d))
-  end
-  return (nb_vehicles(d), nb_customers(d))
-end
+````Julia
 
 @axis(vrp, R, 1:max_routes, symetry=true)
 
@@ -18,7 +12,7 @@ end
 @constraint(vrp, deg[c in C], sum(x[a] for a in ia(d, c)) == 2.0)
 
 ArcsObj = vcat(arcs_dep2cust(d), arcs_cust2cust(d))
-@objective(vrp, Min, sum(distance(d,a) * z[a] for a in ArcsObj))
+@objective(vrp, Min, sum(distance(d,a) * x[a] for a in ArcsObj))
 
 @dantzig_wolfe_decomposition(vrp, sp[R])
 
