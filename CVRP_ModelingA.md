@@ -14,7 +14,7 @@
 ArcsObj = vcat(arcs_dep2cust(d), arcs_cust2cust(d))
 @objective(vrp, Min, sum(distance(d,a) * x[a] for a in ArcsObj))
 
-@dantzig_wolfe_decomposition(vrp, sp[R])
+@dantzig_wolfe_decomposition(vrp, sp[r in R])
 
 # Branching priorities of variables
 branchingpriority(x, 1, in=:Master)
