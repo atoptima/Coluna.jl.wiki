@@ -12,17 +12,18 @@ end
 
 @axis(vrp, R, 1:max_routes, symetry=true)
 
-@variable(vrp, x[r in R, a in A], Int)
-@constraint(vrp, deg[c in C], sum(x[r, a] for r in R, a in ia(d, c)) == 2.0)
+@variable(vrp, z[r in R, a in A], Int)
+@expression(vrp, x[a in A], sum(z[r, a] for r in R)
+
+@constraint(vrp, deg[c in C], sum(x[a] for a in ia(d, c)) == 2.0)
 
 ArcsObj = vcat(arcs_dep2cust(d), arcs_cust2cust(d))
-@objective(vrp, Min, sum(distance(d,a) * x[r, a] for r in R, a in ArcsObj))
+@objective(vrp, Min, sum(distance(d,a) * x[a] for a in ArcsObj))
 
 @dantzig_wolfe_decomposition(vrp, sp[R])
 
 # Branching priorities of variables
 branchingpriority(x, 1, in=:Master)
-branchingpriority(x, -1, in=:Own) # default formulation is :Own
 
 # Function to build the RCSP oracle
 function rcsp_cvrptw(subproblem)
