@@ -5,11 +5,11 @@
     
 @variable(model, 0 <= x[k in K, o in 1:nborders] <= orders[o].demand, Int)
     
-@variable(model, 1 <= y[k in K] <= 1, Bin)
+@variable(model, 0 <= y[k in K] <= 1, Bin)
          
 @constraint(model, knp[k in K],
         sum(x[k, o] * orders[o].width for o in 1:nborders)
-        <= stocksheetswidth )
+        <= y[k] * stocksheetswidth )
 
 @expression(model, z[o in 1:nborders], sum(x[k, o] for k in K))
 @expression(model, w, sum(y[k] for k in K))
@@ -62,7 +62,6 @@ for o in 1:nborders
     @show value(z[o])
 end
 ```
-
 
 
 
