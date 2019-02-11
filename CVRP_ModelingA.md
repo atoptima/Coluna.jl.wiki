@@ -41,4 +41,8 @@ for (idx, val) in enumerate(A)
         println("x[$val]= ", value)
     end
 end
+
+for r in active_indices(R)
+    @show users_solutions(sp[r])
+end
 ````
