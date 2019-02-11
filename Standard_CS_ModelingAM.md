@@ -12,6 +12,7 @@
         <= y[k] * stocksheetswidth )
 
 @expression(model, z[o in 1:nborders], sum(x[k, o] for k in K))
+@expression(model, w, sum(y[k] for k in K))
 
 @constraint(model, cov[o in 1:nborders], z[o] >= orders[o].demand)
  
