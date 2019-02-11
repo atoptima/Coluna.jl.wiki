@@ -8,7 +8,7 @@
 @variable(model, 0 <= y[k in K] <= 1, Int)
     
 @constraint(model, cov[o in 1:nborders],
-        sum(x[k, o] y[k] for k in K) == orders[o].demand)
+        sum(x[k, o] * y[k] for k in K) == orders[o].demand)
      
 @constraint(model, knp[k in K],
         sum(x[k, o] * orders[o].width for o in 1:nborders)
