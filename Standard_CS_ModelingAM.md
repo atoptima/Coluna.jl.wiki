@@ -19,7 +19,7 @@
 @objective(model, Min, w)
      
 # setting Dantzig Wolfe composition (uses only axes defined with @axis)
-@dantzig_wolfe_decompostion(model, K)    
+@dantzig_wolfe_decompostion(model, sp[K])    
 ````
 
 ## Accessing solution 
