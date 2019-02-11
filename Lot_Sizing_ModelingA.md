@@ -18,6 +18,6 @@
         sum(h[k,o,t] * y[k,o,t] for k in K, o in O, t in 1:nb_periods))
 
 # setting decomposition (uses only axes defined with @axis)
-@dantzig_wolfe_decomposition(model, I)
-# convexity constraints uses lower bound = upper bound = 1 (or K for multiple symmetric subproblems)
+@dantzig_wolfe_decomposition(model, I, lower bound = 1)
+# convexity constraints uses lower bound = upper bound = 1 (or K for multiple symmetric subproblems) so the above lower bound is not needed
 ````
