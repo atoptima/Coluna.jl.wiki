@@ -43,6 +43,6 @@ for (idx, val) in enumerate(A)
 end
 
 for r in active_indices(R)
-    @show users_solutions(sp[r])
+    @show user_solutions(sp[r])
 end
 ````
