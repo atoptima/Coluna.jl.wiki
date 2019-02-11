@@ -24,7 +24,7 @@ function rcsp_cvrptw(subproblem)
   # Define network with its resources, and attach x vars to edges
   return network
 end
-generate_rcsp_oracle_for_dw_sp!(vrp, sp[1], rcsp_cvrptw)
+generate_rcsp_oracle_for_dw_sp!(vrp, sp, rcsp_cvrptw)
 ````
 
 ## Solution
