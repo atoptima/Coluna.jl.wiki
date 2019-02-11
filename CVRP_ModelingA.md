@@ -21,8 +21,8 @@ ArcsObj = vcat(arcs_dep2cust(d), arcs_cust2cust(d))
 @dantzig_wolfe_decomposition(vrp, sp[R])
 
 # Branching priorities of variables
-branchingpriority(x, 1, formulation=:Master)
-branchingpriority(x, -1, formulation=:Own) # default formulation is :Own
+branchingpriority(x, 1, in=:Master)
+branchingpriority(x, -1, in=:Own) # default formulation is :Own
 
 # Function to build the RCSP oracle
 function rcsp_cvrptw(subproblem)
