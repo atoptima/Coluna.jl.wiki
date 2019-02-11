@@ -14,11 +14,11 @@ The considered variants are:
 
 - Standard 1D Cutting Stock
   - [modeling N](Standard_CS_ModelingN)
+  - [modeling S](Standard_CS_ModelingS)
   - [modeling A](Standard_CS_ModelingA)
   - [modeling AM](Standard_CS_ModelingAM)
   - [modeling AF](Standard_CS_ModelingAF)
   - [modeling B](Standard_CS_ModelingB)
-  - [modeling S](Standard_CS_ModelingS)
 - 1D Cutting Stock with different sheet sizes
   - [modeling A](CS_1D_Different_Sizes_ModelingA)
 - 1D Cutting Stock with penalties for items not covered
