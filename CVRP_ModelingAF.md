@@ -79,3 +79,4 @@ function PricingCallBack(cb)
 end
 add_pricing_callback(vrp, sp, PricingCallBack)
 ```
+Vitor: Maybe function `addcolumn` is not appropriate, that would mean that the pricing is in charge of managing the columns. The oracle should be an MOI solver, which has implemented functions 'MOI.get(sp_solver, PrimalSolution())` and so on. This way the interface towards the sp solver inside Coluna will keep the same no matter what solver is behind.
