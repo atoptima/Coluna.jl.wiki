@@ -23,7 +23,7 @@ G = GraphOfInstance()
 
 @variable(vrp, x[r in R, e in edges(G)] >= 0)
 @expression(vrp, y[e in edges(G)], sum(x[r,e] for r in R), Int)
-@constraint(vrp, deg[i in nodes(G)], sum(x[r,e] for e in incidents(G, i)) == 2.0)
+@constraint(vrp, deg[i in nodes(G)], sum(x[r,e] for e in incidents(G, i), r in R) == 2.0)
 @objective(vrp, Min, sum(c[e] * x[r,e] for r in R, e in edges(G)))
 
 @dantzig_wolfe_decomposition(vrp, sp[r in R])
