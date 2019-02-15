@@ -6,7 +6,7 @@ The considered modeling alternatives are:
 - Modeling S  : Using explicit subproblems in the model
 - Modeling A  : Special indices for separating multiple subproblems
 - Modeling AM : Modeling A + a algebric mapping (as expressions http://www.juliaopt.org/JuMP.jl/dev/expressions/)
-- Modeling AF : Modeling A + a functional mapping suggested by Eduardo
+- Modeling AF : Modeling A + a functional mapping and oracle calls
 - Modeling B  : Using Bilinear expression in master constraints to model the multiplicity by a specific user variable
 
 A proposal is to develop a syntax that allows Modeling A and B but does not offer Modeling N and S. The motivations for this proposal are:
@@ -26,6 +26,7 @@ The considered variants are:
 - CVRP
   - [modeling N](CVRP_ModelingN)
   - [modeling A](CVRP_ModelingA)
+  - [modeling AF](CVRP_ModelingAF)
 - Standard 1D Cutting Stock
   - [modeling N](Standard_CS_ModelingN)
   - [modeling S](Standard_CS_ModelingS)
