@@ -1,14 +1,19 @@
 ## Formulation
 
 Let $x_{er}= 1 $ if route $r$ is using edge $e$
+
 $$
 \begin{array}{rll}
+
 \min  & & \sum_{r,e} c_e x_e^{r}   \\
+
 \sum_{e \in \delta(i)} x_e^{r}  & = & 2 \quad \forall i \\
    x^{r} & \in &  X  \quad \forall r \in R \\
+
  x^{r}_e & \in & I \! \! N  \quad \forall r \in R, e \in E
  \end{array}
 $$
+
 where $X$ defines a Resource Constraint Shortest Path (RCSP)
 
 ```julia
