@@ -83,7 +83,7 @@ function PricingCallback(cb)
             for e in edges(G)
                 x[r, e] = path_x_vector[e] 
             end
-			recordsubproblemsolution(cb, sp[r], x[r, :])
+	    recordsubproblemsolution(cb, sp[r], x[r, :])
         end
     end
 end
