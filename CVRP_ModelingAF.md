@@ -46,6 +46,18 @@ for r in active_indices(R)
     end
 end
 
+# Check Integrality
+function solutionintegralityCheck(cb)
+    x_values = [getvalue(cb, x[r, e]) for r in active_indices(R), e in edges(G)]
+    for r in active_indices(R), e in edges(G)
+      	if !(x_values[r, e] ∈ [0, 1, 2])
+          	 return false
+        end
+    end
+    return true
+end
+add_solutionintegrality_callback(vrp, solutionintegrality)
+
 # Add cut
 function RccCallback(cb)
   y_values = [getvalue(cb, y[e]) for e in edges(G)] # with cb, 
@@ -55,17 +67,6 @@ function RccCallback(cb)
 end
 add_usercut(vrp, RccCallback)
 
-# Check Integrality
-function SolutionIntegralityCheck(cb)
-    x_values = [getvalue(cb, x[r, e]) for r in active_indices(R), e in edges(G)]
-    for r in active_indices(R), e in edges(G)
-      	if !(x_values[r, e] ∈ [0, 1, 2])
-          	 return false
-        end
-    end
-    return true
-end
-add_nodesolutionintegrality_callback(vrp, NodeSolutionIntegralityCallback)
 
 # Building and ad-hoc pricing oracle
 function PricingCallback(cb)
