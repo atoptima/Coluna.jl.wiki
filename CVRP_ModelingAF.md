@@ -99,12 +99,15 @@ Artur's suggestion:
 ```julia
 G = GraphOfInstance()
 
-@axis(vrp, R) # using the default arguments 1:typemax(Int) and identical=true (does identical=false make sense?)
-@variable(vrp, x_[r in R, e in edges(G)] >= 0) # I interpret that r is an index for lambda variables,
-                                               # x_[r,e] is the (constant) value assigned to x[e] in the
-                                               # r-th subproblem solution, and lambda(r) is the multiplicity
-                                               # of this solution. R gives only the values of r for non-zero
-                                               # lambdas in each context.
+@axis(vrp, R) # using the default arguments 1:typemax(Int) and identical=true
+              # (does identical=false make sense?)
+@variable(vrp, x_[r in R, e in edges(G)] >= 0) # I interpret that r is an index for
+                                               # lambda variables,
+                                               # x_[r,e] is the (constant) value
+                                               # assigned to x[e] in the r-th
+                                               # subproblem solution, and
+                                               # lambda(r) is the multiplicity
+                                               # of this solution.
 @expression(vrp, x[e in edges(G)], sum(lambda(r) * x_[r,e] for r in R), Int)
 @constraint(vrp, deg[i in nodes(G)], sum(x[e] for e in incidents(G, i)) == 2.0)
 @objective(vrp, Min, sum(c[e] * x[e] for e in edges(G)))
