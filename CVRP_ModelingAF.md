@@ -178,7 +178,7 @@ function PricingCallback(cb)
             end
 	    # I think the following line could alternatively replace the previous 4 lines
             # recordsubproblemsolution(cb, sp, path_x_vector)
-            # otherwise it seems redundant
+            # All the 5 lines together seem redundant
         end
     end
 end
