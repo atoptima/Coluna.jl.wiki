@@ -92,3 +92,92 @@ add_pricing_callback(vrp, sp, PricingCallBack)
 
 
 ```
+
+Artur's suggestion:
+
+```julia
+G = GraphOfInstance()
+
+@axis(vrp, R) # using the default arguments 1:typemax(Int) and identical=true (does identical=false make sense?)
+@variable(vrp, x_[r in R, e in edges(G)] >= 0) # I interpret that r is an index for lambda variables, x_[r,e] is the (constant) value assigned to x[e] in the r-th subproblem solution, and lambda(r) is the multiplicity of this solution. R gives only the values of r for non-zero lambdas in each context.
+@expression(vrp, x[e in edges(G)], sum(lambda(r) * x_[r,e] for r in R), Int)
+@constraint(vrp, deg[i in nodes(G)], sum(x[e] for e in incidents(G, i)) == 2.0)
+@objective(vrp, Min, sum(c[e] * x[e] for e in edges(G)))
+@dantzig_wolfe_decomposition(vrp, sp[r in R])
+
+# Building the shortest path pricing oracle
+function buildNetwork(subproblem)
+  # As Issam, I think this is misleading r = getsubproblemid(subproblem)
+  net = Network(nb_nodes, source = 1, sink = nb_nodes)
+  capacity_res = addmainresource!(net, max_capacity, stepsize = 1)
+  for e in edges(G)
+     edge_id = add_edge!(net, e, var = x[e])  # although this may seem weird internally, it is much more intuitive for the external user
+	 edgeconsumption!(net, edge_id, capacity_res, value = conso[e])
+  end
+  return net
+end
+generate_rcsp_oracle_for_dw_sp!(vrp, sp, buildNetwork)
+
+# Collecting the solution (for CVRP, only the aggregated solution need to be integral, otherwise special non-robust branch could be required)
+for e in edges(G)
+    x_value = 0.0
+    for r in active_indices(R)
+        x_value += lambda(r) * value(x_[r, e])
+    end
+    println("x[", e, "]=", x_value)
+end
+
+# Check Integrality
+function solutionintegralityCheck(cb)
+    # Note here that more than max_route r indices may be needed here if the value are fractional
+    for e in edges(G)
+        x_value = 0.0
+        for r in active_indices(R)
+            x_value += getlambda(cb, r) * getvalue(cb, x_[r, e])
+        end
+      	if !(x_value ∈ [0, 1, 2])
+            return false
+        end
+    end
+    return true
+end
+add_solutionintegrality_callback(vrp, solutionintegrality)
+
+# Add cut
+function RccCallback(cb)
+  x_values = [getvalue(cb, z[e]) for e in edges(G)] # with cb, 
+              # the solution value is extracted when requested
+  customers_cutset = getCustomersViolatingRCC(G, x_values)
+  addusercut(cb, @cut(sum(x[e] for e in incidents(G, customers_cutset)) >= ceil(demand(customers_cutset) / max_capacity)))
+end
+add_usercut(vrp, RccCallback)
+
+
+# Building and ad-hoc pricing oracle
+function PricingCallback(cb)
+    reduced_costs = [getreducedcost(cb, x[e]) for e in edges(G)]
+    solution_vectors = compute_shortest_qroute(G, reduced_costs)
+    for solution in solution_vectors
+       	solution_reduced_cost = getreducedcost(cb, sp)
+        path_x_vector = zeros(Int, length(edges(G)))
+        for edge in solution
+            path_x_vector[edge] += 1
+            solution_reduced_cost += reduced_costs[edge]
+        end
+        if solution_reduced_cost < - 0.001
+            r = allocate_new_axis(R)
+            for e in edges(G)
+                x_[r, e] = path_x_vector[e] 
+            end
+	    # I think the following line could alternatively replace the previous 4 lines
+            # recordsubproblemsolution(cb, sp, path_x_vector)
+            # otherwise it seems redundant
+        end
+    end
+end
+add_pricing_callback(vrp, sp, PricingCallBack)
+
+
+```
+
+
