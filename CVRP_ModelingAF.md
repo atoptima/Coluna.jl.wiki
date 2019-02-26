@@ -99,7 +99,11 @@ Artur's suggestion:
 G = GraphOfInstance()
 
 @axis(vrp, R) # using the default arguments 1:typemax(Int) and identical=true (does identical=false make sense?)
-@variable(vrp, x_[r in R, e in edges(G)] >= 0) # I interpret that r is an index for lambda variables, x_[r,e] is the (constant) value assigned to x[e] in the r-th subproblem solution, and lambda(r) is the multiplicity of this solution. R gives only the values of r for non-zero lambdas in each context.
+@variable(vrp, x_[r in R, e in edges(G)] >= 0) # I interpret that r is an index for lambda variables,
+                                               # x_[r,e] is the (constant) value assigned to x[e] in the
+                                               # r-th subproblem solution, and lambda(r) is the multiplicity
+                                               # of this solution. R gives only the values of r for non-zero
+                                               # lambdas in each context.
 @expression(vrp, x[e in edges(G)], sum(lambda(r) * x_[r,e] for r in R), Int)
 @constraint(vrp, deg[i in nodes(G)], sum(x[e] for e in incidents(G, i)) == 2.0)
 @objective(vrp, Min, sum(c[e] * x[e] for e in edges(G)))
@@ -111,14 +115,16 @@ function buildNetwork(subproblem)
   net = Network(nb_nodes, source = 1, sink = nb_nodes)
   capacity_res = addmainresource!(net, max_capacity, stepsize = 1)
   for e in edges(G)
-     edge_id = add_edge!(net, e, var = x[e])  # although this may seem weird internally, it is much more intuitive for the external user
+     edge_id = add_edge!(net, e, var = x[e])  # although this may seem weird internally, it is much more
+                                              # intuitive for the external user
 	 edgeconsumption!(net, edge_id, capacity_res, value = conso[e])
   end
   return net
 end
 generate_rcsp_oracle_for_dw_sp!(vrp, sp, buildNetwork)
 
-# Collecting the solution (for CVRP, only the aggregated solution need to be integral, otherwise special non-robust branch could be required)
+# Collecting the solution (for CVRP, only the aggregated solution need to be integral, otherwise special
+#                          non-robust branch could be required)
 for e in edges(G)
     x_value = 0.0
     for r in active_indices(R)
