@@ -119,7 +119,8 @@ function buildNetwork(subproblem)
   net = Network(nb_nodes, source = 1, sink = nb_nodes)
   capacity_res = addmainresource!(net, max_capacity, stepsize = 1)
   for e in edges(G)
-     edge_id = add_edge!(net, e, var = x[e])  # although this may seem weird internally, it is much more
+     edge_id = add_edge!(net, e, var = x[e])  # although this may seem weird
+                                              # internally, it is much more
                                               # intuitive for the external user
 	 edgeconsumption!(net, edge_id, capacity_res, value = conso[e])
   end
@@ -127,8 +128,9 @@ function buildNetwork(subproblem)
 end
 generate_rcsp_oracle_for_dw_sp!(vrp, sp, buildNetwork)
 
-# Collecting the solution (for CVRP, only the aggregated solution need to be integral, otherwise special
-#                          non-robust branch could be required)
+# Collecting the solution (for CVRP, only the aggregated solution need to be
+#                          integral, otherwise special non-robust branch could
+#                          be required)
 for e in edges(G)
     x_value = 0.0
     for r in active_indices(R)
