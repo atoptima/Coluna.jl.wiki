@@ -63,7 +63,8 @@ function RccCallback(cb)
   y_values = [getvalue(cb, y[e]) for e in edges(G)] # with cb, 
               # the solution value is extracted when requested
   customers_cutset = getCustomersViolatingRCC(G, y_values)
-  addusercut(cb, @cut(sum(y[e] for e in incidents(G, customers_cutset)) >= ceil(demand(customers_cutset) / max_capacity)))
+  addusercut(cb, @cut(sum(y[e] for e in incidents(G, customers_cutset)) >=
+                      ceil(demand(customers_cutset) / max_capacity)))
 end
 add_usercut(vrp, RccCallback)
 
