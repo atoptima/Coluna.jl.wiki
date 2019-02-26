@@ -136,7 +136,8 @@ end
 
 # Check Integrality
 function solutionintegralityCheck(cb)
-    # Note here that more than max_route r indices may be needed here if the value are fractional
+    # Note here that more than max_route r indices may be needed here if some lambda
+    # values are fractional
     for e in edges(G)
         x_value = 0.0
         for r in active_indices(R)
@@ -176,7 +177,8 @@ function PricingCallback(cb)
             for e in edges(G)
                 x_[r, e] = path_x_vector[e] 
             end
-	    # I think the following line could alternatively replace the previous 4 lines
+	    # I think the following line could alternatively replace the previous
+            # 4 lines
             # recordsubproblemsolution(cb, sp, path_x_vector)
             # All the 5 lines together seem redundant
         end
