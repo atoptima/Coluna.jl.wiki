@@ -20,10 +20,10 @@ where $X$ defines a Resource Constraint Shortest Path (RCSP)
 G = GraphOfInstance()
 
 @axis(vrp, R, 1:max_routes, identical=true)
-@variable(vrp, x[r in R, e in edges(G)] >= 0)
-@expression(vrp, y[e in edges(G)], sum(x[r,e] for r in R), Int)
-@constraint(vrp, deg[i in nodes(G)], sum(y[e] for e in incidents(G, i)) == 2.0)
-@objective(vrp, Min, sum(c[e] * y[e] for e in edges(G)))
+@variable(vrp, z[r in R, e in edges(G)] >= 0)
+@expression(vrp, x[e in edges(G)], sum(z[r,e] for r in R), Int)
+@constraint(vrp, deg[i in nodes(G)], sum(x[e] for e in incidents(G, i)) == 2.0)
+@objective(vrp, Min, sum(c[e] * x[e] for e in edges(G)))
 @dantzig_wolfe_decomposition(vrp, sp[r in R])
 
 # Building the shortest path pricing oracle
@@ -32,7 +32,7 @@ function buildNetwork(subproblem)
   net = Network(nb_nodes, source = 1, sink = nb_nodes)
   capacity_res = addmainresource!(net, max_capacity, stepsize = 1)
   for e in edges(G)
-     edge_id = add_edge!(net, e, var = x[r,e])
+     edge_id = add_edge!(net, e, var = z[r,e])
 	 edgeconsumption!(net, edge_id, capacity_res, value = conso[e])
   end
   return net
@@ -42,15 +42,15 @@ generate_rcsp_oracle_for_dw_sp!(vrp, sp, buildNetwork)
 # Collecting the solution
 for r in active_indices(R)
     for e in edges(G)
-        @show value(x[r, e])
+        @show value(z[r, e])
     end
 end
 
 # Check Integrality
 function solutionintegralityCheck(cb)
-    x_values = [getvalue(cb, x[r, e]) for r in active_indices(R), e in edges(G)]
+    z_values = [getvalue(cb, z[r, e]) for r in active_indices(R), e in edges(G)]
     for r in active_indices(R), e in edges(G)
-      	if !(x_values[r, e] ∈ [0, 1, 2])
+      	if !(z_values[r, e] ∈ [0, 1, 2])
           	 return false
         end
     end
@@ -60,10 +60,10 @@ add_solutionintegrality_callback(vrp, solutionintegrality)
 
 # Add cut
 function RccCallback(cb)
-  y_values = [getvalue(cb, y[e]) for e in edges(G)] # with cb, 
+  x_values = [getvalue(cb, x[e]) for e in edges(G)] # with cb, 
               # the solution value is extracted when requested
-  customers_cutset = getCustomersViolatingRCC(G, y_values)
-  addusercut(cb, @cut(sum(y[e] for e in incidents(G, customers_cutset)) >=
+  customers_cutset = getCustomersViolatingRCC(G, x_values)
+  addusercut(cb, @cut(sum(x[e] for e in incidents(G, customers_cutset)) >=
                       ceil(demand(customers_cutset) / max_capacity)))
 end
 add_usercut(vrp, RccCallback)
@@ -72,20 +72,17 @@ add_usercut(vrp, RccCallback)
 # Building and ad-hoc pricing oracle
 function PricingCallback(cb)
     r = getsubproblemid(cb)
-    reduced_costs = [getreducedcost(cb, x[r, e]) for e in edges(G)]
+    reduced_costs = [getreducedcost(cb, z[r, e]) for e in edges(G)]
     solution_vectors = compute_shortest_qroute(G, reduced_costs)
     for solution in solution_vectors
        	solution_reduced_cost = getreducedcost(cb, sp[r])
-        path_x_vector = zeros(Int, length(edges(G)))
+        path_z_vector = zeros(Int, length(edges(G)))
         for edge in solution
-            path_x_vector[edge] += 1
+            path_z_vector[edge] += 1
             solution_reduced_cost += reduced_costs[edge]
         end
         if solution_reduced_cost < - 0.001
-            for e in edges(G)
-                x[r, e] = path_x_vector[e] 
-            end
-	    recordsubproblemsolution(cb, sp[r], x[r, :])
+	    recordsubproblemsolution(cb, sp[r], z[r, :], path_z_vector)
         end
     end
 end
