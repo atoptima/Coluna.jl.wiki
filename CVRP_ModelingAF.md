@@ -283,7 +283,7 @@ G = GraphOfInstance()
 @constraint(vrp, deg[i in nodes(G)], sum(x[e] for e in incidents(G, i)) == 2.0)
 
 # Subproblem constraint
-@variable(vrp, cvrp[r in R], z[r, :] is a CVRP solution) # each route is a CVRP solution
+@variable(vrp, cvrp[r in R], ..... ) # z[r, :] is a CVRP solution : the user writes the mathematical constraints
 
 @objective(vrp, Min, sum(c[e] * x[e] for e in edges(G)))
 
